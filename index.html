@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quartz-Facet Bellows</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <header>
+            <h1>QUARTZ-FACET BELLOWS</h1>
+            <p>CRYSTAL FORGE • PHYSICS PUZZLE</p>
+        </header>
+
+        <div class="stats">
+            <div>LEVEL <strong id="level">1 / 8</strong></div>
+            <div>HEAT <strong id="heat">50%</strong></div>
+            <div>AIR <strong id="air">60%</strong></div>
+        </div>
+
+        <canvas id="gameCanvas" width="900" height="500"></canvas>
+
+        <div class="controls">
+            <button id="compress">COMPRESS AIR</button>
+            <button id="left">← LEFT</button>
+            <button id="right">RIGHT →</button>
+        </div>
+
+        <p id="message">Maintain forge temperature above 70%!</p>
+
+        <button id="restart">RESTART LEVEL</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
