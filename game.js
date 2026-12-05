@@ -9,6 +9,7 @@ let progress = 0;
 let gameRunning = true;
 let compressed = false;
 let lastTime = 0;
+let levelTransitionTimer = null;
 
 const maxLevels = 8;
 
@@ -97,6 +98,11 @@ document.getElementById("restart")
     .addEventListener("click", restartLevel);
 
 function restartLevel() {
+    if (levelTransitionTimer !== null) {
+        clearTimeout(levelTransitionTimer);
+        levelTransitionTimer = null;
+    }
+
     heat = 50;
     air = 60;
     split = 50;
@@ -380,7 +386,8 @@ function completeLevel() {
     if (level < maxLevels) {
         level++;
 
-        setTimeout(() => {
+        levelTransitionTimer = setTimeout(() => {
+            levelTransitionTimer = null;
             restartLevel();
 
             document.getElementById("message").textContent =
