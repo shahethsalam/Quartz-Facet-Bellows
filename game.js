@@ -10,6 +10,7 @@ let gameRunning = true;
 let compressed = false;
 let lastTime = 0;
 let levelTransitionTimer = null;
+let perfectBalanceTime = 0;
 
 const maxLevels = 8;
 
@@ -107,6 +108,7 @@ function restartLevel() {
     air = 60;
     split = 50;
     progress = 0;
+    perfectBalanceTime = 0;
     compressed = false;
     gameRunning = true;
 
@@ -318,6 +320,10 @@ function drawGame() {
         25,
         65
     );
+
+    ctx.fillStyle = split === 50 ? "#b7ff8a" : "#d8e7f2";
+    ctx.font = "bold 14px Arial";
+    ctx.fillText(split === 50 ? "PERFECT BALANCE: +25% FORGE PROGRESS" : "TIP: SET SPLITTER TO 50 / 50 FOR A BONUS", 25, 92);
 }
 
 function gameLoop(timestamp) {
@@ -348,9 +354,11 @@ function gameLoop(timestamp) {
         }
 
         const balanced = split >= 25 && split <= 75;
+        const perfectBalance = split === 50;
 
         if (heat >= 70 && air > 10 && balanced) {
-            progress += dt;
+            progress += dt * (perfectBalance ? 1.25 : 1);
+            if (perfectBalance) perfectBalanceTime += dt;
         } else {
             progress = Math.max(0, progress - dt * 0.5);
         }
