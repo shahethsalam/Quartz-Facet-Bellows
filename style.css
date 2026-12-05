@@ -247,3 +247,70 @@ button:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Crystal palette: amethyst, glacier blue and pale rose highlights. */
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #493b78 0%, transparent 48%),
+    radial-gradient(circle at 8% 90%, #287b91aa 0%, transparent 34%),
+    linear-gradient(145deg, #0c1024, #151b38 58%, #101c32);
+}
+
+.game-container {
+  background: linear-gradient(145deg, #29294f, #171d3b 72%);
+  border-color: #7772b8;
+  box-shadow: 0 24px 70px #0009, inset 0 1px #ffffff18;
+}
+
+.game-container::before {
+  background: linear-gradient(90deg, transparent, #b8a6ff, #8af5ed, #ffd0e2, transparent);
+}
+
+header h1 {
+  background-image: linear-gradient(90deg, #e6dcff, #a99bff 42%, #8af5ed 78%, #ffd0e2);
+}
+
+header p {
+  color: #c0c3e5;
+}
+
+.stats {
+  background: linear-gradient(110deg, #343761, #202b50);
+  border-color: #666ba2;
+}
+
+.stats strong {
+  color: #ffe0a6;
+}
+
+canvas {
+  border-color: #a49be2;
+  box-shadow: 0 12px 30px #0006, 0 0 22px #a99bff2a;
+}
+
+button {
+  background: linear-gradient(135deg, #8d7be8, #536fca);
+  border-color: #c3baff99;
+  box-shadow: 0 4px 0 #3d4286, 0 8px 18px #0004;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #b8aaff, #72dce8);
+  color: #111a35;
+  box-shadow: 0 6px 0 #3d4286, 0 12px 24px #0005;
+}
+
+#message {
+  color: #ffe0a6;
+}
+
+#restart {
+  background: linear-gradient(135deg, #59638f, #394b75);
+  border-color: #9da9d1;
+  box-shadow: 0 4px 0 #273657, 0 8px 18px #0004;
+}
+
+button:focus-visible {
+  outline-color: #ffe0a6;
+}
