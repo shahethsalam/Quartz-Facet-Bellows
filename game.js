@@ -11,6 +11,8 @@ let compressed = false;
 let lastTime = 0;
 let levelTransitionTimer = null;
 let perfectBalanceTime = 0;
+const introSparkles = Array.from({ length: 72 }, () => ({ x: Math.random() * 900, y: Math.random() * 500, phase: Math.random() * Math.PI * 2, size: 1 + Math.random() * 2.2 }));
+let introStartedAt = performance.now();
 
 const maxLevels = 8;
 
@@ -298,6 +300,7 @@ function drawShards() {
 
 function drawGame() {
     drawBackground();
+    drawIntroSparkles();
     drawPipes();
     drawChutes();
     drawBellows();
@@ -324,6 +327,22 @@ function drawGame() {
     ctx.fillStyle = split === 50 ? "#b7ff8a" : "#d8e7f2";
     ctx.font = "bold 14px Arial";
     ctx.fillText(split === 50 ? "PERFECT BALANCE: +25% FORGE PROGRESS" : "TIP: SET SPLITTER TO 50 / 50 FOR A BONUS", 25, 92);
+}
+
+function drawIntroSparkles() {
+    const elapsed = (performance.now() - introStartedAt) / 1000;
+    if (elapsed > 4.5) return;
+    ctx.save();
+    introSparkles.forEach((spark, index) => {
+        const fade = Math.max(0, 1 - elapsed / 4.5);
+        const twinkle = (Math.sin(elapsed * 5 + spark.phase) + 1) / 2;
+        ctx.globalAlpha = fade * (0.18 + twinkle * 0.72);
+        ctx.fillStyle = index % 3 === 0 ? '#ffffff' : (index % 2 === 0 ? '#b8f7ff' : '#e6c7ff');
+        ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 7 + twinkle * 12;
+        ctx.beginPath(); ctx.arc(spark.x, spark.y, spark.size * (0.6 + twinkle), 0, Math.PI * 2); ctx.fill();
+        if (twinkle > 0.78) { ctx.fillRect(spark.x - 5, spark.y - 0.6, 10, 1.2); ctx.fillRect(spark.x - 0.6, spark.y - 5, 1.2, 10); }
+    });
+    ctx.restore();
 }
 
 function gameLoop(timestamp) {
