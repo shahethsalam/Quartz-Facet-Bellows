@@ -72,14 +72,20 @@ function moveRight() {
     }
 }
 
-document.getElementById("compress")
-    .addEventListener("pointerdown", compressAir);
+const compressButton = document.getElementById("compress");
 
-document.getElementById("compress")
-    .addEventListener("pointerup", releaseAir);
-
-document.getElementById("compress")
-    .addEventListener("pointerleave", releaseAir);
+// Keep the press state reliable on touchscreens, even if the pointer leaves
+// the button while the player is holding it.
+compressButton.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    if (compressButton.setPointerCapture) {
+        compressButton.setPointerCapture(event.pointerId);
+    }
+    compressAir();
+});
+compressButton.addEventListener("pointerup", releaseAir);
+compressButton.addEventListener("pointercancel", releaseAir);
+compressButton.addEventListener("lostpointercapture", releaseAir);
 
 document.getElementById("left")
     .addEventListener("click", moveLeft);
