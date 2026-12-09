@@ -14,6 +14,12 @@ Keep the forge temperature above 70% while maintaining enough air and a balanced
 
 The compression control uses pointer capture so a touch or mouse press is released reliably, including when the pointer is cancelled or moves away from the button.
 
+## Gameplay feedback and progress
+
+- The progress meter shows how close the current chamber is to completion.
+- The **Pause** button or **P** key pauses and resumes the simulation.
+- The highest chamber reached is saved locally in the browser when storage is available.
+
 ## Run locally
 
 1. Clone or download this repository.
