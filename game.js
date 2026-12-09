@@ -47,8 +47,13 @@ function updateDisplay() {
     heatValue.style.textShadow = roundedHeat >= 70 ? "0 0 14px #75ffae88" : roundedHeat <= 30 ? "0 0 14px #ff718888" : "0 0 14px #ffd07855";
     heatValue.setAttribute("aria-label", "Forge heat " + roundedHeat + " percent, " + heatValue.dataset.status);
 
-    document.getElementById("air").textContent =
-        Math.round(air) + "%";
+    const airValue = document.getElementById("air");
+    const roundedAir = Math.round(air);
+    airValue.textContent = roundedAir + "%";
+    airValue.dataset.status = roundedAir <= 15 ? "critical" : roundedAir >= 60 ? "healthy" : "low";
+    airValue.style.color = roundedAir <= 15 ? "#ff8b9b" : roundedAir >= 60 ? "#9dffbd" : "#ffe0a6";
+    airValue.style.textShadow = roundedAir <= 15 ? "0 0 14px #ff718888" : roundedAir >= 60 ? "0 0 14px #75ffae88" : "0 0 14px #ffd07855";
+    airValue.setAttribute("aria-label", "Air pressure " + roundedAir + " percent, " + airValue.dataset.status);
 }
 
 function compressAir() {
