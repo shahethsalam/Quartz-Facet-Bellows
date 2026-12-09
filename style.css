@@ -333,3 +333,35 @@ button:focus-visible {
     color: #e6dcff;
     font: 600 11px monospace;
 }
+
+
+.progress-wrap {
+    margin: 16px 0 12px;
+    text-align: left;
+}
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #c0c3e5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 7px;
+}
+.progress-label strong { color: #ffe0a6; font-size: 13px; }
+.progress-track {
+    height: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #0b142c;
+    border: 1px solid #666ba2;
+}
+#progressFill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #8af5ed, #a99bff, #ffd0e2);
+    box-shadow: 0 0 14px #a99bff88;
+    transition: width .18s ease;
+}
