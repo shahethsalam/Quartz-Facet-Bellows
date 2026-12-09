@@ -39,8 +39,13 @@ function updateDisplay() {
     document.getElementById("level").textContent =
         level + " / 8";
 
-    document.getElementById("heat").textContent =
-        Math.round(heat) + "%";
+    const heatValue = document.getElementById("heat");
+    const roundedHeat = Math.round(heat);
+    heatValue.textContent = roundedHeat + "%";
+    heatValue.dataset.status = roundedHeat >= 70 ? "optimal" : roundedHeat <= 30 ? "critical" : "warming";
+    heatValue.style.color = roundedHeat >= 70 ? "#9dffbd" : roundedHeat <= 30 ? "#ff8b9b" : "#ffe0a6";
+    heatValue.style.textShadow = roundedHeat >= 70 ? "0 0 14px #75ffae88" : roundedHeat <= 30 ? "0 0 14px #ff718888" : "0 0 14px #ffd07855";
+    heatValue.setAttribute("aria-label", "Forge heat " + roundedHeat + " percent, " + heatValue.dataset.status);
 
     document.getElementById("air").textContent =
         Math.round(air) + "%";
