@@ -97,7 +97,22 @@ document.getElementById("left")
 document.getElementById("right")
     .addEventListener("click", moveRight);
 
-document.getElementById("restart")
+
+
+// Keyboard controls: hold Space to compress, use arrows/A-D to balance flow, R to restart.
+window.addEventListener('keydown', event => {
+    if (event.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
+    const key = event.key.toLowerCase();
+    if (key === ' ' || key === 'arrowleft' || key === 'arrowright') event.preventDefault();
+    if (key === ' ' && !event.repeat) compressAir();
+    if (!event.repeat && (key === 'arrowleft' || key === 'a')) moveLeft();
+    if (!event.repeat && (key === 'arrowright' || key === 'd')) moveRight();
+    if (key === 'r' && !event.repeat) restartLevel();
+});
+window.addEventListener('keyup', event => {
+    if (event.key === ' ') releaseAir();
+});
+window.addEventListener('blur', releaseAir);document.getElementById("restart")
     .addEventListener("click", restartLevel);
 
 function restartLevel() {
