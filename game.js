@@ -117,8 +117,11 @@ window.addEventListener('keydown', event => {
 window.addEventListener('keyup', event => {
     if (event.key === ' ') releaseAir();
 });
-window.addEventListener('blur', releaseAir);document.getElementById("restart")
-    .addEventListener("click", restartLevel);
+window.addEventListener("blur", releaseAir);
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) releaseAir();
+});
+document.getElementById("restart").addEventListener("click", restartLevel);
 
 function restartLevel() {
     if (levelTransitionTimer !== null) {
