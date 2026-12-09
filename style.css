@@ -380,3 +380,9 @@ button:focus-visible {
     .stats > div { min-width: 0; }
     .stats strong { font-size: 19px; }
 }
+
+
+button:focus-visible, .keyboard-hint kbd:focus-visible {
+    outline: 3px solid #ffe0a6;
+    outline-offset: 3px;
+}
