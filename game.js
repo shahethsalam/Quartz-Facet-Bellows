@@ -2,6 +2,8 @@ const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
 let level = 1;
+let bestLevel = 1;
+try { bestLevel = Math.max(1, Math.min(8, Number(localStorage.getItem("quartz-bellows-best-level")) || 1)); } catch (error) { /* Storage may be unavailable. */ }
 let heat = 50;
 let air = 60;
 let split = 50;
@@ -38,6 +40,8 @@ const shards = [
 function updateDisplay() {
     document.getElementById("level").textContent =
         level + " / 8";
+    const bestLevelDisplay = document.getElementById("bestLevel");
+    if (bestLevelDisplay) bestLevelDisplay.textContent = bestLevel + " / 8";
 
     const targetProgress = levelData[level - 1].target;
     const progressPercent = Math.max(0, Math.min(100, Math.round(progress / targetProgress * 100)));
@@ -446,6 +450,9 @@ function completeLevel() {
 
     document.getElementById("message").textContent =
         "LEVEL " + level + " COMPLETED!";
+
+    bestLevel = Math.max(bestLevel, level);
+    try { localStorage.setItem("quartz-bellows-best-level", String(bestLevel)); } catch (error) { /* Keep the current run playable. */ }
 
     if (level < maxLevels) {
         level++;
