@@ -9,6 +9,7 @@ let air = 60;
 let split = 50;
 let progress = 0;
 let gameRunning = true;
+let paused = false;
 let compressed = false;
 let lastTime = 0;
 let levelTransitionTimer = null;
@@ -140,6 +141,18 @@ document.addEventListener("visibilitychange", () => {
     if (document.hidden) releaseAir();
 });
 document.getElementById("restart").addEventListener("click", restartLevel);
+document.getElementById("pause").addEventListener("click", togglePause);
+window.addEventListener("keydown", event => {
+    if (event.key.toLowerCase() === "p" && !event.repeat && !(event.target && ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(event.target.tagName))) togglePause();
+});
+
+function togglePause() {
+    if (!gameRunning) return;
+    paused = !paused;
+    compressed = false;
+    document.getElementById("pause").textContent = paused ? "RESUME" : "PAUSE";
+    document.getElementById("message").textContent = paused ? "FORGE PAUSED — Press P or RESUME to continue." : "Maintain forge temperature above 70%!";
+}
 
 function restartLevel() {
     if (levelTransitionTimer !== null) {
@@ -154,6 +167,8 @@ function restartLevel() {
     perfectBalanceTime = 0;
     compressed = false;
     gameRunning = true;
+    paused = false;
+    document.getElementById("pause").textContent = "PAUSE";
 
     document.getElementById("message").textContent =
         "Maintain forge temperature above 70%!";
@@ -394,7 +409,7 @@ function gameLoop(timestamp) {
 
     lastTime = timestamp;
 
-    if (gameRunning) {
+    if (gameRunning && !paused) {
         const data = levelData[level - 1];
 
         if (compressed) {
