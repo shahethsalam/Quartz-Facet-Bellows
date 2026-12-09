@@ -314,3 +314,22 @@ button:hover {
 button:focus-visible {
   outline-color: #ffe0a6;
 }
+
+
+.keyboard-hint {
+    margin: -7px 0 14px;
+    color: #b9c8e8;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+.keyboard-hint kbd {
+    display: inline-block;
+    padding: 3px 7px;
+    margin: 0 2px;
+    border: 1px solid #7772b8;
+    border-radius: 5px;
+    background: #252c50;
+    color: #e6dcff;
+    font: 600 11px monospace;
+}
