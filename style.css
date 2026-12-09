@@ -373,3 +373,10 @@ button:focus-visible {
     box-shadow: 0 4px 0 #414a91, 0 8px 18px #0004;
 }
 #pause:hover { background: linear-gradient(135deg, #d8d0ff, #8af5ed); }
+
+
+@media (max-width: 420px) {
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats > div { min-width: 0; }
+    .stats strong { font-size: 19px; }
+}
