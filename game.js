@@ -39,6 +39,15 @@ function updateDisplay() {
     document.getElementById("level").textContent =
         level + " / 8";
 
+    const targetProgress = levelData[level - 1].target;
+    const progressPercent = Math.max(0, Math.min(100, Math.round(progress / targetProgress * 100)));
+    const progressText = document.getElementById("progressText");
+    const progressTrack = document.getElementById("progressTrack");
+    const progressFill = document.getElementById("progressFill");
+    if (progressText) progressText.textContent = progressPercent + "%";
+    if (progressTrack) progressTrack.setAttribute("aria-valuenow", String(progressPercent));
+    if (progressFill) progressFill.style.width = progressPercent + "%";
+
     const heatValue = document.getElementById("heat");
     const roundedHeat = Math.round(heat);
     heatValue.textContent = roundedHeat + "%";
